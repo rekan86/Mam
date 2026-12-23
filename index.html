@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#4338ca">
+<title>MathMaster — Your Math Classroom</title>
+<style>
+:root{--ink:#172554;--muted:#64748b;--brand:#4f46e5;--paper:#fff;--bg:#eef2ff;--line:#dbe3f0}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,Arial,sans-serif;background:linear-gradient(135deg,#eef2ff,#f8fafc);color:var(--ink)}
+header{background:#fff;border-bottom:1px solid var(--line);padding:18px 5%;display:flex;align-items:center;justify-content:space-between}
+.logo{font-weight:800;font-size:22px;color:var(--brand)}.tag{font-size:12px;color:var(--muted)}
+main{max-width:950px;margin:30px auto;padding:0 16px}.hero{text-align:center;margin:26px 0}.hero h1{font-size:clamp(28px,5vw,42px);margin:0 0 8px}.hero p{color:var(--muted);margin:0}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 12px 35px #1725540d}
+label{display:block;font-weight:700;margin-bottom:8px}input{width:100%;padding:15px;border:1px solid #cbd5e1;border-radius:12px;font-size:16px;outline-color:var(--brand)}
+button{border:0;border-radius:12px;padding:13px 17px;background:var(--brand);color:white;font-size:15px;font-weight:700;cursor:pointer}
+button.secondary{background:#e0e7ff;color:#3730a3}button:disabled{opacity:.6;cursor:wait}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.actions button{flex:1}
+#status{color:var(--muted);font-size:14px;margin-top:12px;min-height:20px}
+#lesson{margin-top:20px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
+.example{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0}
+.example h3{margin:0 0 8px;color:#4338ca}.step{margin:5px 0}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
+@media(max-width:600px){.panel{padding:16px}.actions{flex-direction:column}}
+</style>
+</head>
+<body>
+<header><div class="logo">✦ MathMaster</div><div class="tag">Learn mathematics step by step</div></header>
+<main>
+<section class="hero"><h1>Your personal math classroom</h1><p>Enter a topic and explore a clear lesson with examples.</p></section>
+<section class="panel">
+<label for="topic">What mathematics topic do you want to learn?</label>
+<input id="topic" placeholder="Example: Simple equations, fractions, integers..." value="Simple Equations">
+<div class="actions">
+<button id="generate">Generate lesson</button>
+<button class="secondary" id="sample">Load sample lesson</button>
+</div>
+<div id="status" role="status">Sample lessons work offline. AI generation needs a secure backend.</div>
+<div id="lesson" aria-live="polite"></div>
+</section>
+</main>
+<footer>MathMaster • A simple learning app you can publish with GitHub Pages</footer>
+<script>
+const $ = id => document.getElementById(id);
+const sample = `SIMPLE EQUATIONS
+
+1. What is an equation?
+An equation is a mathematical statement showing that two expressions are equal. The equals sign (=) means both sides have the same value.
+
+2. The golden rule
+Whatever operation you do to one side, do the same to the other side. Our goal is to get the unknown letter by itself.
+
+EXAMPLE 1: x + 5 = 12
+Step 1: We want x alone. The 5 is being added.
+Step 2: Subtract 5 from both sides.
+       x + 5 - 5 = 12 - 5
+Step 3: Simplify.
+       x = 7
+Check: 7 + 5 = 12. Correct!
+
+EXAMPLE 2: x - 4 = 9
+Step 1: Add 4 to both sides.
+       x - 4 + 4 = 9 + 4
+Step 2: Simplify.
+       x = 13
+Check: 13 - 4 = 9. Correct!
+
+EXAMPLE 3: 3x = 18
+Step 1: x is multiplied by 3.
+Step 2: Divide both sides by 3.
+       3x / 3 = 18 / 3
+Step 3: x = 6
+Check: 3 × 6 = 18. Correct!
+
+EXAMPLE 4: x / 5 = 4
+Step 1: x is divided by 5.
+Step 2: Multiply both sides by 5.
+       x = 4 × 5
+Step 3: x = 20
+Check: 20 / 5 = 4. Correct!
+
+EXAMPLE 5: 2x + 3 = 11
+Step 1: Subtract 3 from both sides.
+       2x = 8
+Step 2: Divide both sides by 2.
+       x = 4
+Check: 2 × 4 + 3 = 11. Correct!
+
+PRACTICE
+1. x + 6 = 14
+2. x - 7 = 5
+3. 4x = 28
+
+ANSWERS
+1. x = 8
+2. x = 12
+3. x = 7
+
+Remember: Keep both sides balanced, and always check your answer!`;
+function showSample(){
+  $('lesson').textContent = sample;
+  $('status').textContent = 'Sample lesson loaded. This works without an API key or internet.';
+}
+$('sample').addEventListener('click',showSample);
+$('generate').addEventListener('click',()=>{
+  const topic=$('topic').value.trim();
+  if(!topic){$('status').textContent='Please enter a topic.';return;}
+  if(topic.toLowerCase().includes('equation')){showSample();return;}
+  $('status').textContent='This GitHub Pages version is offline/demo mode. Add a secure server-side AI connection to generate new topics.';
+  $('lesson').textContent='To keep your API key safe, this static HTML app does not call an AI API directly. You can still use the sample lesson, or connect a private backend for AI-generated lessons.';
+});
+showSample();
+</script>
+</body>
+</html>
